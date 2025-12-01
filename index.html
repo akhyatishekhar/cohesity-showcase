@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cohesity Reporting Experience - Project Showcase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        void: '#020617',
+                        card: '#0f172a',
+                        accent: '#6366f1', // Indigo 500
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '200% 0' },
+                            '100%': { backgroundPosition: '-200% 0' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #020617;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Subtle grid background */
+        .grid-bg {
+            background-size: 50px 50px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+        }
+
+        /* Modern Gradient Text */
+        .hype-gradient-text {
+            background: linear-gradient(135deg, #fff 30%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .accent-gradient-text {
+            background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Card Styles */
+        .hype-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hype-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(99, 102, 241, 0.06), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hype-card:hover::before {
+            opacity: 1;
+        }
+
+        .hype-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Button Glow */
+        .glow-button {
+            position: relative;
+            background: linear-gradient(to right, #4f46e5, #7c3aed);
+            z-index: 1;
+        }
+        
+        .glow-button::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #4f46e5, #ec4899, #8b5cf6);
+            z-index: -1;
+            border-radius: 9999px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .glow-button:hover::before {
+            opacity: 0.7;
+            filter: blur(10px);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            filter: blur(10px);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="selection:bg-indigo-500/30 selection:text-indigo-200">
+
+    <!-- Background Orbs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[120px] animate-float"></div>
+        <div class="absolute bottom-[10%] right-[-10%] w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[120px] animate-float-delayed"></div>
+    </div>
+
+    <!-- Grid Overlay -->
+    <div class="fixed inset-0 grid-bg pointer-events-none z-0"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 left-0 border-b border-white/5 bg-void/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3 group cursor-pointer">
+                    <div class="w-10 h-10 bg-gradient-to-tr from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/20 group-hover:shadow-indigo-500/40 transition-all duration-300">C</div>
+                    <span class="font-bold text-lg tracking-tight text-white group-hover:text-indigo-300 transition-colors">Showcase.</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#context" class="text-sm font-medium text-slate-400 hover:text-white transition-colors relative group">Context</a>
+                    <a href="#problem" class="text-sm font-medium text-slate-400 hover:text-white transition-colors relative group">Problem</a>
+                    <a href="#role" class="text-sm font-medium text-slate-400 hover:text-white transition-colors relative group">Role</a>
+                    <a href="#research" class="text-sm font-medium text-slate-400 hover:text-white transition-colors relative group">Research</a>
+                    <a href="#solution" class="glow-button px-6 py-2.5 rounded-full text-white text-sm font-semibold shadow-lg shadow-indigo-500/20 transition-transform active:scale-95">
+                        View Solution
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Slide 1: Title -->
+    <section class="min-h-screen flex flex-col items-center justify-center relative pt-20">
+        <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+            <div class="reveal active mb-8 flex justify-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-indigo-300 text-sm font-medium backdrop-blur-md animate-float">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                    </span>
+                    Internship Project @ Cohesity
+                </div>
+            </div>
+            
+            <h1 class="reveal active text-6xl md:text-8xl font-bold tracking-tight text-white mb-8 leading-tight">
+                Cohesity Reporting <br />
+                <span class="accent-gradient-text">Experience</span>
+            </h1>
+            
+            <p class="reveal active text-xl md:text-2xl text-slate-400 max-w-2xl mx-auto leading-relaxed mb-12 font-light">
+                Redesigning Cohesity’s reporting experience — turning complex backup and data-security signals into reports that people can actually <span class="text-indigo-400 font-medium">trust</span> and <span class="text-purple-400 font-medium">use</span>.
+            </p>
+            
+            <div class="reveal active flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#context" class="group bg-white text-slate-950 px-8 py-4 rounded-full font-bold hover:bg-indigo-50 transition-all flex items-center justify-center gap-2 shadow-[0_0_40px_-10px_rgba(255,255,255,0.3)] hover:shadow-[0_0_60px_-15px_rgba(255,255,255,0.5)]">
+                    Start the Story
+                    <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-slate-500">
+            <i data-lucide="chevron-down" class="w-6 h-6"></i>
+        </div>
+    </section>
+
+    <!-- Slide 2: Context -->
+    <section id="context" class="py-32 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">What is Cohesity?</h2>
+                <p class="text-xl text-slate-400 max-w-2xl">A data security and data protection platform.</p>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-6 h-auto md:h-[500px]">
+                <div class="col-span-12 md:col-span-7 hype-card rounded-3xl p-10 flex flex-col justify-between group reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 flex items-center justify-center text-indigo-400 mb-6 group-hover:scale-110 transition-transform duration-500">
+                            <i data-lucide="shield" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-white mb-4">The Platform</h3>
+                        <p class="text-lg text-slate-400 leading-relaxed">
+                            They handle backup, recovery, and ransomware protection across on-prem and cloud environments – VMs, databases, file shares, SaaS, all of that.
+                        </p>
+                    </div>
+                    <div class="mt-8">
+                        <div class="inline-flex items-center gap-2 text-yellow-500 bg-yellow-500/10 px-4 py-2 rounded-lg border border-yellow-500/20">
+                            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                            <span class="font-medium text-sm">High Stakes: People need to know what failed.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-12 md:col-span-5 hype-card rounded-3xl p-10 reveal flex flex-col justify-center text-center">
+                    <i data-lucide="eye" class="w-16 h-16 text-indigo-400 mx-auto mb-6"></i>
+                    <h3 class="text-2xl font-bold text-white mb-2">My Work</h3>
+                    <p class="text-slate-400">"My work sat on top of this – on the reporting and visibility layer."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3: Problem -->
+    <section id="problem" class="py-32 bg-black/20 relative z-10 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div class="reveal sticky top-32 h-fit">
+                    <span class="text-indigo-400 font-semibold tracking-wider text-sm uppercase mb-2 block">The Problem</span>
+                    <h2 class="text-4xl md:text-6xl font-bold text-white mb-8 leading-tight">Reporting wasn't keeping up.</h2>
+                    <p class="text-xl text-slate-400 leading-relaxed mb-8">
+                        The core problem was that reporting hadn’t kept up with the scale and complexity of customer environments.
+                    </p>
+                    <ul class="space-y-4 text-slate-400">
+                        <li class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-indigo-500 rounded-full"></div> Dozens of Clusters
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-indigo-500 rounded-full"></div> Thousands of Workloads
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-indigo-500 rounded-full"></div> Diverse Personas (Admins, SREs, TAMs)
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Fragmented -->
+                    <div class="hype-card p-8 rounded-2xl group reveal border-l-4 border-l-red-500">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <i data-lucide="layout-grid" class="text-red-400 w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">Fragmented UI</h3>
+                                <p class="text-slate-400 text-sm">Reports were spread across different places with very limited customisation.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scripts -->
+                    <div class="hype-card p-8 rounded-2xl group reveal border-l-4 border-l-orange-500">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <i data-lucide="terminal" class="text-orange-400 w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">Manual Workarounds</h3>
+                                <p class="text-slate-400 text-sm">Users ended up exporting CSVs, writing PowerShell scripts, or building their own Tableau dashboards.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary -->
+                    <div class="hype-card p-8 rounded-2xl group reveal border-l-4 border-l-purple-500">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <i data-lucide="frown" class="text-purple-400 w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">The Experience</h3>
+                                <p class="text-slate-400 text-sm">"Lots of data, very little control, low trust in the numbers."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4: Role & Constraints -->
+    <section id="role" class="py-32 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Role -->
+                <div class="hype-card p-10 rounded-3xl reveal">
+                    <span class="text-indigo-400 font-semibold tracking-wider text-sm uppercase mb-4 block">My Role</span>
+                    <h3 class="text-3xl font-bold text-white mb-6">Product Design Intern (Helios Team)</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 bg-white/5 rounded-lg text-indigo-400"><i data-lucide="search" class="w-4 h-4"></i></div>
+                            <p class="text-slate-400 pt-1">Audit the existing reporting experience.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 bg-white/5 rounded-lg text-indigo-400"><i data-lucide="message-square" class="w-4 h-4"></i></div>
+                            <p class="text-slate-400 pt-1">Synthesize feedback from customer-facing teams.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 bg-white/5 rounded-lg text-indigo-400"><i data-lucide="pen-tool" class="w-4 h-4"></i></div>
+                            <p class="text-slate-400 pt-1">Propose a new reporting experience focused on clarity, flexibility and trust.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Constraints -->
+                <div class="hype-card p-10 rounded-3xl reveal bg-gradient-to-br from-slate-900 to-black">
+                    <span class="text-red-400 font-semibold tracking-wider text-sm uppercase mb-4 block">Constraints</span>
+                    <h3 class="text-3xl font-bold text-white mb-6">The Reality</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 bg-red-500/10 rounded-lg text-red-400"><i data-lucide="box" class="w-4 h-4"></i></div>
+                            <p class="text-slate-400 pt-1">Must fit into an existing enterprise product, not a fresh app.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 bg-red-500/10 rounded-lg text-red-400"><i data-lucide="users" class="w-4 h-4"></i></div>
+                            <p class="text-slate-400 pt-1">Large customers already relying on current flows.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 bg-red-500/10 rounded-lg text-red-400"><i data-lucide="activity" class="w-4 h-4"></i></div>
+                            <p class="text-slate-400 pt-1">Performance and data-accuracy constraints, not just UX polish.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 5: Research -->
+    <section id="research" class="py-32 bg-white/5 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold text-white mb-4">Understanding the Problem</h2>
+                <p class="text-slate-400">How I gathered the data to build a solution.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="hype-card p-8 rounded-2xl text-center reveal">
+                    <div class="w-12 h-12 mx-auto bg-indigo-500/20 rounded-full flex items-center justify-center text-indigo-400 mb-4">
+                        <i data-lucide="monitor" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-white font-bold mb-2">Walkthroughs</h4>
+                    <p class="text-sm text-slate-400">Audited all existing reports in Helios and the legacy UI.</p>
+                </div>
+
+                <div class="hype-card p-8 rounded-2xl text-center reveal" style="transition-delay: 100ms">
+                    <div class="w-12 h-12 mx-auto bg-indigo-500/20 rounded-full flex items-center justify-center text-indigo-400 mb-4">
+                        <i data-lucide="slack" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-white font-bold mb-2">Internal Research</h4>
+                    <p class="text-sm text-slate-400">Analyzed Slack feedback channels and internal documentation.</p>
+                </div>
+
+                <div class="hype-card p-8 rounded-2xl text-center reveal" style="transition-delay: 200ms">
+                    <div class="w-12 h-12 mx-auto bg-indigo-500/20 rounded-full flex items-center justify-center text-indigo-400 mb-4">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-white font-bold mb-2">Conversations</h4>
+                    <p class="text-sm text-slate-400">Spoke with TAMs and Sales Engineers directly.</p>
+                </div>
+
+                <div class="hype-card p-8 rounded-2xl text-center reveal" style="transition-delay: 300ms">
+                    <div class="w-12 h-12 mx-auto bg-indigo-500/20 rounded-full flex items-center justify-center text-indigo-400 mb-4">
+                        <i data-lucide="code-2" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-white font-bold mb-2">Power User Tools</h4>
+                    <p class="text-sm text-slate-400">Studied custom PowerShell scripts and Tableau dashboards customers built.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6: Key Insights -->
+    <section id="insights" class="py-32 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Key Insights</h2>
+                    <p class="text-xl text-slate-400 mb-8">
+                        The problem wasn't "we want prettier charts"; it was "we want reliable, flexible reports that we can shape to our needs and re-use safely."
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <div class="hype-card p-6 rounded-xl flex items-start gap-4 reveal">
+                        <span class="text-3xl">📉</span>
+                        <div>
+                            <h4 class="text-white font-bold text-lg">Low trust in the numbers</h4>
+                            <p class="text-slate-400">People saw discrepancies between different report sources and weren't sure what metrics meant.</p>
+                        </div>
+                    </div>
+                    <div class="hype-card p-6 rounded-xl flex items-start gap-4 reveal">
+                        <span class="text-3xl">🧩</span>
+                        <div>
+                            <h4 class="text-white font-bold text-lg">Reports didn't match how they worked</h4>
+                            <p class="text-slate-400">They wanted to slice by business unit or geography. The product grouped things by implementation.</p>
+                        </div>
+                    </div>
+                    <div class="hype-card p-6 rounded-xl flex items-start gap-4 reveal">
+                        <span class="text-3xl">🔒</span>
+                        <div>
+                            <h4 class="text-white font-bold text-lg">Lack of control & re-usability</h4>
+                            <p class="text-slate-400">Fixed layouts meant returning to scripts. Once they had a script, they never touched the UI again.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 7: Principles -->
+    <section id="principles" class="py-32 bg-black/40 relative z-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-4xl font-bold text-white">Design Principles</h2>
+                <div class="mt-4 flex justify-center">
+                    <div class="w-16 h-1 bg-white/10 rounded-full overflow-hidden">
+                        <div class="w-1/2 h-full bg-indigo-500 animate-shimmer"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="hype-card p-8 rounded-2xl hover:bg-white/5 transition-colors group reveal">
+                    <div class="text-4xl mb-6 opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all origin-left">🎯</div>
+                    <h3 class="text-lg font-bold text-white mb-2">Answer Questions</h3>
+                    <p class="text-slate-400 text-sm">Don't just dump data. Organize around intent like "Show me failed backups by SLA".</p>
+                </div>
+                <div class="hype-card p-8 rounded-2xl hover:bg-white/5 transition-colors group reveal" style="transition-delay: 100ms;">
+                    <div class="text-4xl mb-6 opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all origin-left">📦</div>
+                    <h3 class="text-lg font-bold text-white mb-2">Reports as Objects</h3>
+                    <p class="text-slate-400 text-sm">Users should be able to build, save, re-run, schedule and share reports.</p>
+                </div>
+                <div class="hype-card p-8 rounded-2xl hover:bg-white/5 transition-colors group reveal" style="transition-delay: 200ms;">
+                    <div class="text-4xl mb-6 opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all origin-left">🎚️</div>
+                    <h3 class="text-lg font-bold text-white mb-2">Progressive Complexity</h3>
+                    <p class="text-slate-400 text-sm">Good defaults for common cases, advanced controls for power users.</p>
+                </div>
+                <div class="hype-card p-8 rounded-2xl hover:bg-white/5 transition-colors group reveal" style="transition-delay: 300ms;">
+                    <div class="text-4xl mb-6 opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all origin-left">🤝</div>
+                    <h3 class="text-lg font-bold text-white mb-2">Make Trust Visible</h3>
+                    <p class="text-slate-400 text-sm">Explicit definitions, scopes, and last-updated times so people know what they're looking at.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 8: Solution -->
+    <section id="solution" class="py-32 relative z-10">
+        <!-- Background Splatter -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative">
+            <div class="text-center mb-24 reveal">
+                <span class="px-4 py-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-sm font-semibold tracking-wide uppercase mb-6 inline-block">The Solution</span>
+                <h2 class="text-5xl md:text-7xl font-bold text-white mb-6">The Proposed <br /> <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">Experience</span></h2>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Report Gallery -->
+                <div class="hype-card rounded-3xl overflow-hidden group reveal">
+                    <div class="h-48 bg-gradient-to-br from-indigo-900/50 to-slate-900 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+                        <i data-lucide="layout-template" class="w-20 h-20 text-indigo-400 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-white mb-3">Report Gallery</h3>
+                        <p class="text-slate-400">Common templates like backup failures, capacity trending, SLA compliance – so people don’t start from a blank screen.</p>
+                    </div>
+                </div>
+
+                <!-- Custom Builder -->
+                <div class="hype-card rounded-3xl overflow-hidden group reveal lg:-translate-y-12 border-indigo-500/30 shadow-2xl shadow-indigo-900/20">
+                    <div class="h-48 bg-gradient-to-br from-indigo-600 to-purple-700 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+                        <i data-lucide="sliders" class="w-20 h-20 text-white group-hover:rotate-12 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-8 bg-card">
+                        <h3 class="text-2xl font-bold text-white mb-3">Custom Report Builder</h3>
+                        <p class="text-slate-400">Users can choose a data domain, set filters, groupings and metrics, and pick the right visualisation.</p>
+                    </div>
+                </div>
+
+                <!-- Lifecycle -->
+                <div class="hype-card rounded-3xl overflow-hidden group reveal">
+                    <div class="h-48 bg-gradient-to-br from-purple-900/50 to-slate-900 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+                        <i data-lucide="repeat" class="w-20 h-20 text-purple-400 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-white mb-3">Lifecycle Layer</h3>
+                        <p class="text-slate-400">Reports can be saved, scheduled, exported and shared – essentially treated as living objects, not static PDFs.</p>
+                    </div>
+                </div>
+            </div>
+            
+             <div class="text-center mt-16 reveal">
+                <p class="text-lg text-slate-300 italic">"The idea was to make the UI powerful enough that a TAM or admin doesn’t immediately think, 'Okay, I’ll just write a script instead.'"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 border-t border-white/5 bg-black text-center relative z-10">
+        <h2 class="text-2xl font-bold text-white mb-2">Designed for <span class="text-indigo-500">Trust</span></h2>
+        <p class="text-slate-600 text-sm">Cohesity Internship Showcase</p>
+    </footer>
+
+    <script>
+        // Icons
+        lucide.createIcons();
+
+        // Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Mouse Move Effect for Cards
+        document.querySelectorAll('.hype-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body>
+</html>
